@@ -1,0 +1,14 @@
+volumes:
+  postgres_data:
+
+services:
+  db:
+    image: ankane/pgvector:v0.5.1
+    ports:
+      - 5432:5432
+    environment:
+      POSTGRES_USER: username
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: dockely
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
