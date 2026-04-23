@@ -18,7 +18,9 @@ dependencies = [
     "asyncpg (>=0.31.0,<0.32.0)",
     "greenlet (>=3.4.0,<4.0.0)",
     "sqlalchemy2-stubs (>=0.0.2a38,<0.0.3)",
-    "aiogram (>=3.27.0,<4.0.0)"
+    "aiogram (>=3.27.0,<4.0.0)",
+    "alembic (>=1.18.4,<2.0.0)",
+    "boto3 (>=1.42.91,<2.0.0)"
 ]
 
 [tool.poetry]

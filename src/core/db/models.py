@@ -4,7 +4,7 @@ from sqlalchemy.dialects.postgresql import TSVECTOR
 
 
 from pgvector.sqlalchemy import Vector
-from sqlalchemy import Column, Uuid, String, DateTime, ForeignKey, Text, Integer
+from sqlalchemy import Column, Uuid, String, DateTime, ForeignKey, Text, Integer, BigInteger, UniqueConstraint
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import declarative_base
 
@@ -15,7 +15,9 @@ class User(Base):
     __tablename__ = "user"
 
     id = Column(Uuid, primary_key=True, default=uuid.uuid4)
-    external_id = Column(String, unique=True, nullable=False)
+    name = Column(String, nullable=False)
+    username = Column(String, unique=True, nullable=False)
+    external_id = Column(BigInteger, unique=True, nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
 
     def __repr__(self):
@@ -29,6 +31,8 @@ class Project(Base):
     user_id = Column(ForeignKey("user.id"), nullable=False)
     name = Column(String(250), nullable=False)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
+
+    __table_args__ = (UniqueConstraint('user_id', 'name', name='user_id_and_project_name'),)
 
     def __repr__(self):
         return f"<Project(id={self.id})>"
